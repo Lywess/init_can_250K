@@ -1,0 +1,16 @@
+[Unit]
+Description=Initialize CAN interfaces at 250Kbps
+Documentation=https://github.com/init_can_250K
+After=network.target systemd-modules-load.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/init_can.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=init-can-250k
+
+[Install]
+WantedBy=multi-user.target
